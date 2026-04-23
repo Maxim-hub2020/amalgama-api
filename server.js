@@ -6,6 +6,8 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "15mb" })); // для pdf base64
 
+app.use(express.static("public"));
+
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -300,6 +302,8 @@ app.get("/api/quotes/:number/pdf", requireUser, async (req, res) => {
 
   res.json({ ok: true, url: signed.signedUrl });
 });
+
+app.get("/", (req, res) => res.sendFile(new URL("./public/index.html", import.meta.url).pathname));
 
 app.get("/health", (req, res) => res.send("ok"));
 

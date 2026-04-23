@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMALGAMA — Зеркала, душевые и мебель на заказ</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="badge">Премиум изготовление под ваш интерьер</p>
+        <h1>Квартира в 3D: зеркала, душевые и мебель на заказ</h1>
+        <p>
+          Исследуйте интерактивную квартиру, останавливайтесь у нужной зоны и сразу
+          получайте персональное предложение с расчётом стоимости.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--primary" href="#lead-form">Получить расчёт за 15 минут</a>
+          <a class="btn btn--ghost" href="#tour">Открыть 3D-тур</a>
+        </div>
+        <ul class="trust">
+          <li>Собственное производство</li>
+          <li>Замер и проект под ключ</li>
+          <li>Гарантия до 5 лет</li>
+        </ul>
+      </div>
+      <div class="hero__stats">
+        <article>
+          <h3>650+</h3>
+          <p>реализованных объектов</p>
+        </article>
+        <article>
+          <h3>7 дней</h3>
+          <p>средний срок изготовления</p>
+        </article>
+        <article>
+          <h3>4.9/5</h3>
+          <p>средняя оценка клиентов</p>
+        </article>
+      </div>
+    </header>
+
+    <main>
+      <section class="tour" id="tour">
+        <div class="tour__head">
+          <h2>Интерактивная квартира</h2>
+          <p>
+            Перемещайтесь мышкой внутри сцены. Наведите на маркеры в зоне шкафа,
+            зеркала и душевой, чтобы увидеть выгоды и стартовые цены.
+          </p>
+        </div>
+        <div class="tour__canvas-wrap">
+          <canvas id="scene"></canvas>
+          <div class="hint">ЛКМ + движение: обзор, колёсико: приближение</div>
+        </div>
+        <div class="hotspots" id="hotspots"></div>
+      </section>
+
+      <section class="offer-grid" id="offers">
+        <article>
+          <h3>Зеркала на заказ</h3>
+          <p>С подсветкой, фацетом, нестандартной формы и влагостойким исполнением.</p>
+          <strong>от 9 900 ₽</strong>
+        </article>
+        <article>
+          <h3>Душевые перегородки</h3>
+          <p>Каленое стекло 8–10 мм, премиальная фурнитура, безопасный монтаж.</p>
+          <strong>от 28 000 ₽</strong>
+        </article>
+        <article>
+          <h3>Корпусная мебель</h3>
+          <p>Шкафы, гардеробные и тумбы под точные размеры вашей квартиры.</p>
+          <strong>от 35 000 ₽</strong>
+        </article>
+      </section>
+
+      <section class="lead" id="lead-form">
+        <div>
+          <h2>Нужен точный расчёт под ваш проект?</h2>
+          <p>Оставьте контакты — менеджер свяжется с вами, уточнит детали и отправит смету.</p>
+        </div>
+        <form id="request-form">
+          <input name="name" type="text" placeholder="Ваше имя" required />
+          <input name="phone" type="tel" placeholder="Телефон" required />
+          <select name="service" required>
+            <option value="">Выберите услугу</option>
+            <option>Зеркала на заказ</option>
+            <option>Душевые перегородки</option>
+            <option>Мебель на заказ</option>
+            <option>Комплексное оснащение</option>
+          </select>
+          <button class="btn btn--primary" type="submit">Получить консультацию</button>
+          <p id="form-message" class="form-message"></p>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
